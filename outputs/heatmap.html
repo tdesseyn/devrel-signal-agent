@@ -1,0 +1,1747 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_a2a5a0f5d20d4927759c1f9b8844ec64 {
+                    position: relative;
+                    width: 100.0vw;
+                    height: 100.0vh;
+
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>/*
+ * Glyphicons Halflings -- the icon font used by folium's default Awesome Markers
+ * (Icon(prefix="glyphicon")). Extracted from Bootstrap 3's glyphicon rules only.
+ *
+ * folium previously loaded netdna's bootstrap-glyphicons.css, which despite its
+ * name ships a full Bootstrap-3 base stylesheet (normalize reset + global `body`
+ * rules) that leaked onto the host page (GH-1820). This file provides just the
+ * @font-face and .glyphicon/.glyphicon-* rules needed for the markers, with no
+ * page-wide side effects. Font files are served from jsDelivr.
+ */
+@font-face{font-family:'Glyphicons Halflings';src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot');src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot?#iefix') format('embedded-opentype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.woff') format('woff'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.ttf') format('truetype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.svg#glyphicons-halflingsregular') format('svg');}.glyphicon{position:relative;top:1px;display:inline-block;font-family:'Glyphicons Halflings';font-style:normal;font-weight:normal;line-height:1;-webkit-font-smoothing:antialiased;}
+.glyphicon-asterisk:before{content:"\2a";}
+.glyphicon-plus:before{content:"\2b";}
+.glyphicon-euro:before{content:"\20ac";}
+.glyphicon-minus:before{content:"\2212";}
+.glyphicon-cloud:before{content:"\2601";}
+.glyphicon-envelope:before{content:"\2709";}
+.glyphicon-pencil:before{content:"\270f";}
+.glyphicon-glass:before{content:"\e001";}
+.glyphicon-music:before{content:"\e002";}
+.glyphicon-search:before{content:"\e003";}
+.glyphicon-heart:before{content:"\e005";}
+.glyphicon-star:before{content:"\e006";}
+.glyphicon-star-empty:before{content:"\e007";}
+.glyphicon-user:before{content:"\e008";}
+.glyphicon-film:before{content:"\e009";}
+.glyphicon-th-large:before{content:"\e010";}
+.glyphicon-th:before{content:"\e011";}
+.glyphicon-th-list:before{content:"\e012";}
+.glyphicon-ok:before{content:"\e013";}
+.glyphicon-remove:before{content:"\e014";}
+.glyphicon-zoom-in:before{content:"\e015";}
+.glyphicon-zoom-out:before{content:"\e016";}
+.glyphicon-off:before{content:"\e017";}
+.glyphicon-signal:before{content:"\e018";}
+.glyphicon-cog:before{content:"\e019";}
+.glyphicon-trash:before{content:"\e020";}
+.glyphicon-home:before{content:"\e021";}
+.glyphicon-file:before{content:"\e022";}
+.glyphicon-time:before{content:"\e023";}
+.glyphicon-road:before{content:"\e024";}
+.glyphicon-download-alt:before{content:"\e025";}
+.glyphicon-download:before{content:"\e026";}
+.glyphicon-upload:before{content:"\e027";}
+.glyphicon-inbox:before{content:"\e028";}
+.glyphicon-play-circle:before{content:"\e029";}
+.glyphicon-repeat:before{content:"\e030";}
+.glyphicon-refresh:before{content:"\e031";}
+.glyphicon-list-alt:before{content:"\e032";}
+.glyphicon-flag:before{content:"\e034";}
+.glyphicon-headphones:before{content:"\e035";}
+.glyphicon-volume-off:before{content:"\e036";}
+.glyphicon-volume-down:before{content:"\e037";}
+.glyphicon-volume-up:before{content:"\e038";}
+.glyphicon-qrcode:before{content:"\e039";}
+.glyphicon-barcode:before{content:"\e040";}
+.glyphicon-tag:before{content:"\e041";}
+.glyphicon-tags:before{content:"\e042";}
+.glyphicon-book:before{content:"\e043";}
+.glyphicon-print:before{content:"\e045";}
+.glyphicon-font:before{content:"\e047";}
+.glyphicon-bold:before{content:"\e048";}
+.glyphicon-italic:before{content:"\e049";}
+.glyphicon-text-height:before{content:"\e050";}
+.glyphicon-text-width:before{content:"\e051";}
+.glyphicon-align-left:before{content:"\e052";}
+.glyphicon-align-center:before{content:"\e053";}
+.glyphicon-align-right:before{content:"\e054";}
+.glyphicon-align-justify:before{content:"\e055";}
+.glyphicon-list:before{content:"\e056";}
+.glyphicon-indent-left:before{content:"\e057";}
+.glyphicon-indent-right:before{content:"\e058";}
+.glyphicon-facetime-video:before{content:"\e059";}
+.glyphicon-picture:before{content:"\e060";}
+.glyphicon-map-marker:before{content:"\e062";}
+.glyphicon-adjust:before{content:"\e063";}
+.glyphicon-tint:before{content:"\e064";}
+.glyphicon-edit:before{content:"\e065";}
+.glyphicon-share:before{content:"\e066";}
+.glyphicon-check:before{content:"\e067";}
+.glyphicon-move:before{content:"\e068";}
+.glyphicon-step-backward:before{content:"\e069";}
+.glyphicon-fast-backward:before{content:"\e070";}
+.glyphicon-backward:before{content:"\e071";}
+.glyphicon-play:before{content:"\e072";}
+.glyphicon-pause:before{content:"\e073";}
+.glyphicon-stop:before{content:"\e074";}
+.glyphicon-forward:before{content:"\e075";}
+.glyphicon-fast-forward:before{content:"\e076";}
+.glyphicon-step-forward:before{content:"\e077";}
+.glyphicon-eject:before{content:"\e078";}
+.glyphicon-chevron-left:before{content:"\e079";}
+.glyphicon-chevron-right:before{content:"\e080";}
+.glyphicon-plus-sign:before{content:"\e081";}
+.glyphicon-minus-sign:before{content:"\e082";}
+.glyphicon-remove-sign:before{content:"\e083";}
+.glyphicon-ok-sign:before{content:"\e084";}
+.glyphicon-question-sign:before{content:"\e085";}
+.glyphicon-info-sign:before{content:"\e086";}
+.glyphicon-screenshot:before{content:"\e087";}
+.glyphicon-remove-circle:before{content:"\e088";}
+.glyphicon-ok-circle:before{content:"\e089";}
+.glyphicon-ban-circle:before{content:"\e090";}
+.glyphicon-arrow-left:before{content:"\e091";}
+.glyphicon-arrow-right:before{content:"\e092";}
+.glyphicon-arrow-up:before{content:"\e093";}
+.glyphicon-arrow-down:before{content:"\e094";}
+.glyphicon-share-alt:before{content:"\e095";}
+.glyphicon-resize-full:before{content:"\e096";}
+.glyphicon-resize-small:before{content:"\e097";}
+.glyphicon-exclamation-sign:before{content:"\e101";}
+.glyphicon-gift:before{content:"\e102";}
+.glyphicon-leaf:before{content:"\e103";}
+.glyphicon-eye-open:before{content:"\e105";}
+.glyphicon-eye-close:before{content:"\e106";}
+.glyphicon-warning-sign:before{content:"\e107";}
+.glyphicon-plane:before{content:"\e108";}
+.glyphicon-random:before{content:"\e110";}
+.glyphicon-comment:before{content:"\e111";}
+.glyphicon-magnet:before{content:"\e112";}
+.glyphicon-chevron-up:before{content:"\e113";}
+.glyphicon-chevron-down:before{content:"\e114";}
+.glyphicon-retweet:before{content:"\e115";}
+.glyphicon-shopping-cart:before{content:"\e116";}
+.glyphicon-folder-close:before{content:"\e117";}
+.glyphicon-folder-open:before{content:"\e118";}
+.glyphicon-resize-vertical:before{content:"\e119";}
+.glyphicon-resize-horizontal:before{content:"\e120";}
+.glyphicon-hdd:before{content:"\e121";}
+.glyphicon-bullhorn:before{content:"\e122";}
+.glyphicon-certificate:before{content:"\e124";}
+.glyphicon-thumbs-up:before{content:"\e125";}
+.glyphicon-thumbs-down:before{content:"\e126";}
+.glyphicon-hand-right:before{content:"\e127";}
+.glyphicon-hand-left:before{content:"\e128";}
+.glyphicon-hand-up:before{content:"\e129";}
+.glyphicon-hand-down:before{content:"\e130";}
+.glyphicon-circle-arrow-right:before{content:"\e131";}
+.glyphicon-circle-arrow-left:before{content:"\e132";}
+.glyphicon-circle-arrow-up:before{content:"\e133";}
+.glyphicon-circle-arrow-down:before{content:"\e134";}
+.glyphicon-globe:before{content:"\e135";}
+.glyphicon-tasks:before{content:"\e137";}
+.glyphicon-filter:before{content:"\e138";}
+.glyphicon-fullscreen:before{content:"\e140";}
+.glyphicon-dashboard:before{content:"\e141";}
+.glyphicon-heart-empty:before{content:"\e143";}
+.glyphicon-link:before{content:"\e144";}
+.glyphicon-phone:before{content:"\e145";}
+.glyphicon-usd:before{content:"\e148";}
+.glyphicon-gbp:before{content:"\e149";}
+.glyphicon-sort:before{content:"\e150";}
+.glyphicon-sort-by-alphabet:before{content:"\e151";}
+.glyphicon-sort-by-alphabet-alt:before{content:"\e152";}
+.glyphicon-sort-by-order:before{content:"\e153";}
+.glyphicon-sort-by-order-alt:before{content:"\e154";}
+.glyphicon-sort-by-attributes:before{content:"\e155";}
+.glyphicon-sort-by-attributes-alt:before{content:"\e156";}
+.glyphicon-unchecked:before{content:"\e157";}
+.glyphicon-expand:before{content:"\e158";}
+.glyphicon-collapse-down:before{content:"\e159";}
+.glyphicon-collapse-up:before{content:"\e160";}
+.glyphicon-log-in:before{content:"\e161";}
+.glyphicon-flash:before{content:"\e162";}
+.glyphicon-log-out:before{content:"\e163";}
+.glyphicon-new-window:before{content:"\e164";}
+.glyphicon-record:before{content:"\e165";}
+.glyphicon-save:before{content:"\e166";}
+.glyphicon-open:before{content:"\e167";}
+.glyphicon-saved:before{content:"\e168";}
+.glyphicon-import:before{content:"\e169";}
+.glyphicon-export:before{content:"\e170";}
+.glyphicon-send:before{content:"\e171";}
+.glyphicon-floppy-disk:before{content:"\e172";}
+.glyphicon-floppy-saved:before{content:"\e173";}
+.glyphicon-floppy-remove:before{content:"\e174";}
+.glyphicon-floppy-save:before{content:"\e175";}
+.glyphicon-floppy-open:before{content:"\e176";}
+.glyphicon-credit-card:before{content:"\e177";}
+.glyphicon-transfer:before{content:"\e178";}
+.glyphicon-cutlery:before{content:"\e179";}
+.glyphicon-header:before{content:"\e180";}
+.glyphicon-compressed:before{content:"\e181";}
+.glyphicon-earphone:before{content:"\e182";}
+.glyphicon-phone-alt:before{content:"\e183";}
+.glyphicon-tower:before{content:"\e184";}
+.glyphicon-stats:before{content:"\e185";}
+.glyphicon-sd-video:before{content:"\e186";}
+.glyphicon-hd-video:before{content:"\e187";}
+.glyphicon-subtitles:before{content:"\e188";}
+.glyphicon-sound-stereo:before{content:"\e189";}
+.glyphicon-sound-dolby:before{content:"\e190";}
+.glyphicon-sound-5-1:before{content:"\e191";}
+.glyphicon-sound-6-1:before{content:"\e192";}
+.glyphicon-sound-7-1:before{content:"\e193";}
+.glyphicon-copyright-mark:before{content:"\e194";}
+.glyphicon-registration-mark:before{content:"\e195";}
+.glyphicon-cloud-download:before{content:"\e197";}
+.glyphicon-cloud-upload:before{content:"\e198";}
+.glyphicon-tree-conifer:before{content:"\e199";}
+.glyphicon-tree-deciduous:before{content:"\e200";}
+.glyphicon-briefcase:before{content:"\1f4bc";}
+.glyphicon-calendar:before{content:"\1f4c5";}
+.glyphicon-pushpin:before{content:"\1f4cc";}
+.glyphicon-paperclip:before{content:"\1f4ce";}
+.glyphicon-camera:before{content:"\1f4f7";}
+.glyphicon-lock:before{content:"\1f512";}
+.glyphicon-bell:before{content:"\1f514";}
+.glyphicon-bookmark:before{content:"\1f516";}
+.glyphicon-fire:before{content:"\1f525";}
+.glyphicon-wrench:before{content:"\1f527";}
+</style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+    <script src="https://cdn.jsdelivr.net/gh/python-visualization/folium@main/folium/templates/leaflet_heat.min.js"></script>
+</head>
+<body>
+    
+    <div style="position:fixed;top:12px;left:60px;z-index:9999;background:white;padding:8px 12px;border-radius:6px;font:14px sans-serif;box-shadow:0 1px 4px rgba(0,0,0,.3)"><b>Where &#x27;Developers building AI agents that need live, structured web data&#x27; builders are</b><br><span style="font-size:12px">GitHub public locations + upcoming events. Aggregated by city, no individuals.</span></div>
+    
+            <div class="folium-map" id="map_a2a5a0f5d20d4927759c1f9b8844ec64" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_a2a5a0f5d20d4927759c1f9b8844ec64 = L.map(
+                "map_a2a5a0f5d20d4927759c1f9b8844ec64",
+                {
+                    center: [30.0, -20.0],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 2,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_c567f2bceb2affd0795b3bb303b91091 = L.tileLayer(
+                "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 19,
+  "maxNativeZoom": 19,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_c567f2bceb2affd0795b3bb303b91091.addTo(map_a2a5a0f5d20d4927759c1f9b8844ec64);
+        
+    
+            var heat_map_edb4fc5a4a70081a43a5b3fa3d8a62cc = L.heatLayer(
+                [[40.7127281, -74.0060152, 7.7620000000000005], [1.2903, 103.852, 5.352], [30.2649261, -97.7474086, 3.0], [50.9044492, 7.4017528, 2.324], [55.6867243, 12.5700724, 1.5], [52.2319581, 21.0067249, 1.5], [51.5074456, -0.1277653, 9.5], [35.8989979, 14.5136607, 1.5], [38.8950982, -77.0363849, 1.5], [26.1223084, -80.1433786, 1.5], [53.5501721, 10.0013165, 1.5], [31.8665676, 117.281428, 1.5], [52.5173885, 13.3951309, 3.0], [43.0846017, -88.2139452, 1.5], [12.9767936, 77.590082, 2.5], [43.6534817, -79.3839347, 5.295999999999999], [37.7879363, -122.4075201, 7.5], [37.6581862, 126.8319452, 1.72], [-27.4689623, 153.0235009, 1.5], [-37.8142454, 144.9631732, 1.5], [41.006381, 28.9758715, 1.478], [37.5666791, 126.9782914, 3.0], [48.8588897, 2.320041, 2.0], [47.6038321, -122.330062, 2.0], [55.7558, 37.6173, 1.0], [34.7743988, 32.4231586, 1.0], [42.1294712, -80.0852695, 1.0], [22.3193, 114.1694, 2.0], [36.8002068, 10.1857757, 1.0], [41.8755616, -87.6244212, 1.0], [48.1371079, 11.5753822, 1.0], [39.9042, 116.4074, 3.0], [40.0502623, -105.049981, 1.0], [48.2083537, 16.3725042, 2.0], [27.9963899, 120.695345, 1.0], [-1.45056, -48.4682453, 1.0], [37.3705437, -121.9670806, 1.0], [44.8153318, 20.4456588, 1.0], [52.3730796, 4.8924534, 1.0], [42.3315509, -83.0466403, 2.0], [40.7596198, -111.886797, 1.0], [41.6509502, 41.6360085, 1.0], [45.2551338, 19.8451756, 1.0], [39.3600586, -84.309939, 1.0], [51.4485569, 5.4501225, 1.0], [55.6052931, 13.0001566, 1.0], [-6.1713528, 106.6405835, 1.0], [38.7077507, -9.1365919, 1.0], [47.6464362, 9.1725621, 1.0], [30.2489634, 120.2052342, 2.0], [50.938361, 6.959974, 1.0], [31.2304, 121.4737, 3.0], [32.0438284, 118.7788631, 1.0], [39.6566257, -104.900937, 1.0], [3.0289016, 30.9022278, 1.0], [-27.542195, 151.9831248, 1.0], [39.9622601, -83.0007065, 1.0], [23.485777, 113.523055, 2.0], [47.6694141, -122.1238767, 1.0], [32.8458529, -117.2575702, 1.0], [41.3945898, 2.1745957, 1.0], [31.733299, 118.8715222, 1.0]],
+                {
+  "minOpacity": 0.35,
+  "maxZoom": 18,
+  "radius": 28,
+  "blur": 22,
+}
+            );
+        
+    
+            heat_map_edb4fc5a4a70081a43a5b3fa3d8a62cc.addTo(map_a2a5a0f5d20d4927759c1f9b8844ec64);
+        
+    
+            var circle_marker_bd9ca1c6752b13c061005fc7ff62349b = L.circleMarker(
+                [40.7127281, -74.0060152],
+                {"bubblingMouseEvents": true, "color": "#1f4e79", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1f4e79", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10.762, "stroke": true, "weight": 3}
+            ).addTo(map_a2a5a0f5d20d4927759c1f9b8844ec64);
+        
+    
+        var popup_11d57aea5d32d36d8eee0387a17de597 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_7b50653b722d2ade0b2b3a351c140308 = $(`<div id="html_7b50653b722d2ade0b2b3a351c140308" style="width: 100.0%; height: 100.0%;"><b>New York, New York</b><br>builder signals: 4<br>upcoming events: 2<ul><li>2026-12-10 Daytona AI Builders NYC: December</li><li>2026-12-03 Bluehost AI Builder Tour - New York</li></ul></div>`)[0];
+                popup_11d57aea5d32d36d8eee0387a17de597.setContent(html_7b50653b722d2ade0b2b3a351c140308);
+            
+        
+
+        circle_marker_bd9ca1c6752b13c061005fc7ff62349b.bindPopup(popup_11d57aea5d32d36d8eee0387a17de597)
+        ;
+
+        
+    
+    
+            var circle_marker_1c805af3f679fdb9d7b30ef786f37ac1 = L.circleMarker(
+                [1.2903, 103.852],
+                {"bubblingMouseEvents": true, "color": "#1f4e79", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1f4e79", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8.352, "stroke": true, "weight": 3}
+            ).addTo(map_a2a5a0f5d20d4927759c1f9b8844ec64);
+        
+    
+        var popup_11c957536d37c6d4f1c16b91ea67f978 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_d20d75c1c070b0566f1dfbc876088d53 = $(`<div id="html_d20d75c1c070b0566f1dfbc876088d53" style="width: 100.0%; height: 100.0%;"><b>Singapore</b><br>builder signals: 3<br>upcoming events: 0</div>`)[0];
+                popup_11c957536d37c6d4f1c16b91ea67f978.setContent(html_d20d75c1c070b0566f1dfbc876088d53);
+            
+        
+
+        circle_marker_1c805af3f679fdb9d7b30ef786f37ac1.bindPopup(popup_11c957536d37c6d4f1c16b91ea67f978)
+        ;
+
+        
+    
+    
+            var circle_marker_a0bf8f4f4a816c191a392ed7afac247b = L.circleMarker(
+                [30.2649261, -97.7474086],
+                {"bubblingMouseEvents": true, "color": "#1f4e79", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1f4e79", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.0, "stroke": true, "weight": 3}
+            ).addTo(map_a2a5a0f5d20d4927759c1f9b8844ec64);
+        
+    
+        var popup_9575f4fd78bda7e35299fbbf3b1fc993 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_6105439c819ce4573608fad459389ac5 = $(`<div id="html_6105439c819ce4573608fad459389ac5" style="width: 100.0%; height: 100.0%;"><b>Austin, Texas</b><br>builder signals: 0<br>upcoming events: 2<ul><li>2027-02-17 AI Loves Data: GenAI &amp; Intelligent Agents (Austin 2027)</li><li>2027-02-25 Agentic AI Summit Austin 2027</li></ul></div>`)[0];
+                popup_9575f4fd78bda7e35299fbbf3b1fc993.setContent(html_6105439c819ce4573608fad459389ac5);
+            
+        
+
+        circle_marker_a0bf8f4f4a816c191a392ed7afac247b.bindPopup(popup_9575f4fd78bda7e35299fbbf3b1fc993)
+        ;
+
+        
+    
+    
+            var circle_marker_dd942928e8a7b232d744b114f34e8645 = L.circleMarker(
+                [50.9044492, 7.4017528],
+                {"bubblingMouseEvents": true, "color": "#1f4e79", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1f4e79", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.324, "stroke": true, "weight": 3}
+            ).addTo(map_a2a5a0f5d20d4927759c1f9b8844ec64);
+        
+    
+        var popup_f3b6df3ae4c1cf6a9f0830639e112ee4 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_f6df8fadf34b64e655dd4abca85c8d61 = $(`<div id="html_f6df8fadf34b64e655dd4abca85c8d61" style="width: 100.0%; height: 100.0%;"><b>Much, Germany</b><br>builder signals: 1<br>upcoming events: 0</div>`)[0];
+                popup_f3b6df3ae4c1cf6a9f0830639e112ee4.setContent(html_f6df8fadf34b64e655dd4abca85c8d61);
+            
+        
+
+        circle_marker_dd942928e8a7b232d744b114f34e8645.bindPopup(popup_f3b6df3ae4c1cf6a9f0830639e112ee4)
+        ;
+
+        
+    
+    
+            var circle_marker_3e219e022724d1e2e239d6380c9f9cbb = L.circleMarker(
+                [55.6867243, 12.5700724],
+                {"bubblingMouseEvents": true, "color": "#1f4e79", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1f4e79", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.5, "stroke": true, "weight": 3}
+            ).addTo(map_a2a5a0f5d20d4927759c1f9b8844ec64);
+        
+    
+        var popup_662aad274c6939ce1f9186be1bdf1460 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_cb8cd5a53cd11b5913828740fec298c8 = $(`<div id="html_cb8cd5a53cd11b5913828740fec298c8" style="width: 100.0%; height: 100.0%;"><b>Copenhagen, Denmark</b><br>builder signals: 0<br>upcoming events: 1<ul><li>2027-01-26 Global AI Conference Copenhagen 2027</li></ul></div>`)[0];
+                popup_662aad274c6939ce1f9186be1bdf1460.setContent(html_cb8cd5a53cd11b5913828740fec298c8);
+            
+        
+
+        circle_marker_3e219e022724d1e2e239d6380c9f9cbb.bindPopup(popup_662aad274c6939ce1f9186be1bdf1460)
+        ;
+
+        
+    
+    
+            var circle_marker_3901002fe45eb2c3f0fa786d8d8f6621 = L.circleMarker(
+                [52.2319581, 21.0067249],
+                {"bubblingMouseEvents": true, "color": "#1f4e79", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1f4e79", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.5, "stroke": true, "weight": 3}
+            ).addTo(map_a2a5a0f5d20d4927759c1f9b8844ec64);
+        
+    
+        var popup_0bc3ae855ad70d682348cb569ef66749 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_dd973259b388fdf1cecba85ac6442c26 = $(`<div id="html_dd973259b388fdf1cecba85ac6442c26" style="width: 100.0%; height: 100.0%;"><b>Warsaw, Poland</b><br>builder signals: 0<br>upcoming events: 1<ul><li>2027-02-23 ContainerDays AI Context Warsaw 2027</li></ul></div>`)[0];
+                popup_0bc3ae855ad70d682348cb569ef66749.setContent(html_dd973259b388fdf1cecba85ac6442c26);
+            
+        
+
+        circle_marker_3901002fe45eb2c3f0fa786d8d8f6621.bindPopup(popup_0bc3ae855ad70d682348cb569ef66749)
+        ;
+
+        
+    
+    
+            var circle_marker_1d9625d9251c62d017ed83413c885298 = L.circleMarker(
+                [51.5074456, -0.1277653],
+                {"bubblingMouseEvents": true, "color": "#1f4e79", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1f4e79", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12.5, "stroke": true, "weight": 3}
+            ).addTo(map_a2a5a0f5d20d4927759c1f9b8844ec64);
+        
+    
+        var popup_99a7d311edc6817d413f2f231e73d97e = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_cfe03ba46f910f26a5764b3cb7d986ff = $(`<div id="html_cfe03ba46f910f26a5764b3cb7d986ff" style="width: 100.0%; height: 100.0%;"><b>London, United Kingdom</b><br>builder signals: 5<br>upcoming events: 3<ul><li>2027-02-10 ContainerDays &amp; AI Context London 2027</li><li>2027-02-17 AI Engineer Europe 2027</li><li>2026-12-01 Agentic AI Summit London</li></ul></div>`)[0];
+                popup_99a7d311edc6817d413f2f231e73d97e.setContent(html_cfe03ba46f910f26a5764b3cb7d986ff);
+            
+        
+
+        circle_marker_1d9625d9251c62d017ed83413c885298.bindPopup(popup_99a7d311edc6817d413f2f231e73d97e)
+        ;
+
+        
+    
+    
+            var circle_marker_1ad2dcccf538a515f0456e9360d4bdaf = L.circleMarker(
+                [35.8989979, 14.5136607],
+                {"bubblingMouseEvents": true, "color": "#1f4e79", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1f4e79", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.5, "stroke": true, "weight": 3}
+            ).addTo(map_a2a5a0f5d20d4927759c1f9b8844ec64);
+        
+    
+        var popup_d6790cf253f08e346382d9d6f6905697 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_7170a9bbe9970a1bd14161d87742c471 = $(`<div id="html_7170a9bbe9970a1bd14161d87742c471" style="width: 100.0%; height: 100.0%;"><b>Valletta, Malta</b><br>builder signals: 0<br>upcoming events: 1<ul><li>2027-02-23 ICAART 2027</li></ul></div>`)[0];
+                popup_d6790cf253f08e346382d9d6f6905697.setContent(html_7170a9bbe9970a1bd14161d87742c471);
+            
+        
+
+        circle_marker_1ad2dcccf538a515f0456e9360d4bdaf.bindPopup(popup_d6790cf253f08e346382d9d6f6905697)
+        ;
+
+        
+    
+    
+            var circle_marker_e267efb77b3c2389d3c968ee2b0fe1b1 = L.circleMarker(
+                [38.8950982, -77.0363849],
+                {"bubblingMouseEvents": true, "color": "#1f4e79", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1f4e79", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.5, "stroke": true, "weight": 3}
+            ).addTo(map_a2a5a0f5d20d4927759c1f9b8844ec64);
+        
+    
+        var popup_2e9f986c5dac65702e6f08b3ce8d9eff = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_3433e0abb76eb091eb2aa5eb6fee421e = $(`<div id="html_3433e0abb76eb091eb2aa5eb6fee421e" style="width: 100.0%; height: 100.0%;"><b>Washington, District of Columbia</b><br>builder signals: 0<br>upcoming events: 1<ul><li>2027-01-28 Agentic AI Summit Washington 2027</li></ul></div>`)[0];
+                popup_2e9f986c5dac65702e6f08b3ce8d9eff.setContent(html_3433e0abb76eb091eb2aa5eb6fee421e);
+            
+        
+
+        circle_marker_e267efb77b3c2389d3c968ee2b0fe1b1.bindPopup(popup_2e9f986c5dac65702e6f08b3ce8d9eff)
+        ;
+
+        
+    
+    
+            var circle_marker_a17b47bb196d746aaf2ef29555c7899e = L.circleMarker(
+                [26.1223084, -80.1433786],
+                {"bubblingMouseEvents": true, "color": "#1f4e79", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1f4e79", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.5, "stroke": true, "weight": 3}
+            ).addTo(map_a2a5a0f5d20d4927759c1f9b8844ec64);
+        
+    
+        var popup_4af00b1c08caf30c9dc18e543f599a32 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_5e6bb227ff81802cce617c29d5c54b00 = $(`<div id="html_5e6bb227ff81802cce617c29d5c54b00" style="width: 100.0%; height: 100.0%;"><b>Fort Lauderdale, Florida</b><br>builder signals: 0<br>upcoming events: 1<ul><li>2027-02-09 AI Agent Event 2027</li></ul></div>`)[0];
+                popup_4af00b1c08caf30c9dc18e543f599a32.setContent(html_5e6bb227ff81802cce617c29d5c54b00);
+            
+        
+
+        circle_marker_a17b47bb196d746aaf2ef29555c7899e.bindPopup(popup_4af00b1c08caf30c9dc18e543f599a32)
+        ;
+
+        
+    
+    
+            var circle_marker_b8105731b8ad98a5e39464014f6f03cb = L.circleMarker(
+                [53.5501721, 10.0013165],
+                {"bubblingMouseEvents": true, "color": "#1f4e79", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1f4e79", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.5, "stroke": true, "weight": 3}
+            ).addTo(map_a2a5a0f5d20d4927759c1f9b8844ec64);
+        
+    
+        var popup_ce9d94b5ad46def51bdd6b210b76c9c7 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_3284b77149e7575e45a000a1f8fc1541 = $(`<div id="html_3284b77149e7575e45a000a1f8fc1541" style="width: 100.0%; height: 100.0%;"><b>Hamburg, Germany</b><br>builder signals: 0<br>upcoming events: 1<ul><li>2027-01-20 AI Agents Hackathon 2027</li></ul></div>`)[0];
+                popup_ce9d94b5ad46def51bdd6b210b76c9c7.setContent(html_3284b77149e7575e45a000a1f8fc1541);
+            
+        
+
+        circle_marker_b8105731b8ad98a5e39464014f6f03cb.bindPopup(popup_ce9d94b5ad46def51bdd6b210b76c9c7)
+        ;
+
+        
+    
+    
+            var circle_marker_adcfe41d534a45336cd669b298bc2afc = L.circleMarker(
+                [31.8665676, 117.281428],
+                {"bubblingMouseEvents": true, "color": "#1f4e79", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1f4e79", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.5, "stroke": true, "weight": 3}
+            ).addTo(map_a2a5a0f5d20d4927759c1f9b8844ec64);
+        
+    
+        var popup_827c2ce9712df1697171e79ac034c730 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_cbc9ae3d7435cc23b0ebc0422b943c0f = $(`<div id="html_cbc9ae3d7435cc23b0ebc0422b943c0f" style="width: 100.0%; height: 100.0%;"><b>Hefei, China</b><br>builder signals: 0<br>upcoming events: 1<ul><li>2027-01-18 Agentic AI for Scientific Discovery</li></ul></div>`)[0];
+                popup_827c2ce9712df1697171e79ac034c730.setContent(html_cbc9ae3d7435cc23b0ebc0422b943c0f);
+            
+        
+
+        circle_marker_adcfe41d534a45336cd669b298bc2afc.bindPopup(popup_827c2ce9712df1697171e79ac034c730)
+        ;
+
+        
+    
+    
+            var circle_marker_ff75200c9033f0789e8890d789dbd4fc = L.circleMarker(
+                [52.5173885, 13.3951309],
+                {"bubblingMouseEvents": true, "color": "#1f4e79", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1f4e79", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.0, "stroke": true, "weight": 3}
+            ).addTo(map_a2a5a0f5d20d4927759c1f9b8844ec64);
+        
+    
+        var popup_ecef7d76f05509f4d885742ea1272a82 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_33952b0c1c7f32518ad20f03bb3b5c9c = $(`<div id="html_33952b0c1c7f32518ad20f03bb3b5c9c" style="width: 100.0%; height: 100.0%;"><b>Berlin, Germany</b><br>builder signals: 0<br>upcoming events: 2<ul><li>2027-02-24 CASE 2027</li><li>2026-12-04 AI Coding Summit Berlin Edition</li></ul></div>`)[0];
+                popup_ecef7d76f05509f4d885742ea1272a82.setContent(html_33952b0c1c7f32518ad20f03bb3b5c9c);
+            
+        
+
+        circle_marker_ff75200c9033f0789e8890d789dbd4fc.bindPopup(popup_ecef7d76f05509f4d885742ea1272a82)
+        ;
+
+        
+    
+    
+            var circle_marker_25908802411c9ae41ad4a5e6e0d0fa5b = L.circleMarker(
+                [43.0846017, -88.2139452],
+                {"bubblingMouseEvents": true, "color": "#1f4e79", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1f4e79", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.5, "stroke": true, "weight": 3}
+            ).addTo(map_a2a5a0f5d20d4927759c1f9b8844ec64);
+        
+    
+        var popup_17847a47c76711d4830c14493d040ec5 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_0e45495872c590f0858e9a5dd2759902 = $(`<div id="html_0e45495872c590f0858e9a5dd2759902" style="width: 100.0%; height: 100.0%;"><b>Pewaukee, Wisconsin</b><br>builder signals: 0<br>upcoming events: 1<ul><li>2027-01-13 Global AI Conference Milwaukee 2027</li></ul></div>`)[0];
+                popup_17847a47c76711d4830c14493d040ec5.setContent(html_0e45495872c590f0858e9a5dd2759902);
+            
+        
+
+        circle_marker_25908802411c9ae41ad4a5e6e0d0fa5b.bindPopup(popup_17847a47c76711d4830c14493d040ec5)
+        ;
+
+        
+    
+    
+            var circle_marker_b89e596616317095ddf9668801004c3c = L.circleMarker(
+                [12.9767936, 77.590082],
+                {"bubblingMouseEvents": true, "color": "#1f4e79", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1f4e79", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.5, "stroke": true, "weight": 3}
+            ).addTo(map_a2a5a0f5d20d4927759c1f9b8844ec64);
+        
+    
+        var popup_5f4d988e3405b58476982802a792f5a7 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_50186e3f75b6cb2d0a6e5ec707e6dc06 = $(`<div id="html_50186e3f75b6cb2d0a6e5ec707e6dc06" style="width: 100.0%; height: 100.0%;"><b>Bengaluru, India</b><br>builder signals: 1<br>upcoming events: 1<ul><li>2027-02-25 MLDS 2027 Bengaluru</li></ul></div>`)[0];
+                popup_5f4d988e3405b58476982802a792f5a7.setContent(html_50186e3f75b6cb2d0a6e5ec707e6dc06);
+            
+        
+
+        circle_marker_b89e596616317095ddf9668801004c3c.bindPopup(popup_5f4d988e3405b58476982802a792f5a7)
+        ;
+
+        
+    
+    
+            var circle_marker_8bcc083b4c3e6894f31fef4093694a12 = L.circleMarker(
+                [43.6534817, -79.3839347],
+                {"bubblingMouseEvents": true, "color": "#1f4e79", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1f4e79", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8.296, "stroke": true, "weight": 3}
+            ).addTo(map_a2a5a0f5d20d4927759c1f9b8844ec64);
+        
+    
+        var popup_8030a7339eda44406754202b576c5032 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_913e78461b8cfc297668f3f8dc87b650 = $(`<div id="html_913e78461b8cfc297668f3f8dc87b650" style="width: 100.0%; height: 100.0%;"><b>Toronto, Canada</b><br>builder signals: 3<br>upcoming events: 1<ul><li>2026-11-26 AI Tinkerers Toronto: Legal Tech with Clio</li></ul></div>`)[0];
+                popup_8030a7339eda44406754202b576c5032.setContent(html_913e78461b8cfc297668f3f8dc87b650);
+            
+        
+
+        circle_marker_8bcc083b4c3e6894f31fef4093694a12.bindPopup(popup_8030a7339eda44406754202b576c5032)
+        ;
+
+        
+    
+    
+            var circle_marker_1b92cf5566486222e31876850adb64b3 = L.circleMarker(
+                [37.7879363, -122.4075201],
+                {"bubblingMouseEvents": true, "color": "#1f4e79", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1f4e79", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10.5, "stroke": true, "weight": 3}
+            ).addTo(map_a2a5a0f5d20d4927759c1f9b8844ec64);
+        
+    
+        var popup_b2c16fb9972aa30468ff268e4a4f29d8 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_f81a132b1d6de2c215136fb293aeb1e3 = $(`<div id="html_f81a132b1d6de2c215136fb293aeb1e3" style="width: 100.0%; height: 100.0%;"><b>San Francisco, California</b><br>builder signals: 6<br>upcoming events: 1<ul><li>2027-01-20 AI for GTM Festival</li></ul></div>`)[0];
+                popup_b2c16fb9972aa30468ff268e4a4f29d8.setContent(html_f81a132b1d6de2c215136fb293aeb1e3);
+            
+        
+
+        circle_marker_1b92cf5566486222e31876850adb64b3.bindPopup(popup_b2c16fb9972aa30468ff268e4a4f29d8)
+        ;
+
+        
+    
+    
+            var circle_marker_ddece522430eac056c3c4f5b8591bc40 = L.circleMarker(
+                [37.6581862, 126.8319452],
+                {"bubblingMouseEvents": true, "color": "#1f4e79", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1f4e79", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.72, "stroke": true, "weight": 3}
+            ).addTo(map_a2a5a0f5d20d4927759c1f9b8844ec64);
+        
+    
+        var popup_3cb631e71392a5f1c19f1ad4cbb42691 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_ba14584510fa304b7082b8a7bbb279bc = $(`<div id="html_ba14584510fa304b7082b8a7bbb279bc" style="width: 100.0%; height: 100.0%;"><b>Goyang-si, South Korea</b><br>builder signals: 1<br>upcoming events: 0</div>`)[0];
+                popup_3cb631e71392a5f1c19f1ad4cbb42691.setContent(html_ba14584510fa304b7082b8a7bbb279bc);
+            
+        
+
+        circle_marker_ddece522430eac056c3c4f5b8591bc40.bindPopup(popup_3cb631e71392a5f1c19f1ad4cbb42691)
+        ;
+
+        
+    
+    
+            var circle_marker_bf973cea7db67f27ed8dce94921a067e = L.circleMarker(
+                [-27.4689623, 153.0235009],
+                {"bubblingMouseEvents": true, "color": "#1f4e79", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1f4e79", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.5, "stroke": true, "weight": 3}
+            ).addTo(map_a2a5a0f5d20d4927759c1f9b8844ec64);
+        
+    
+        var popup_1c7a98503de872ca232de267f0d6acbf = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_2c844dac1c88efd8c89a9d291be45f9f = $(`<div id="html_2c844dac1c88efd8c89a9d291be45f9f" style="width: 100.0%; height: 100.0%;"><b>Brisbane, Australia</b><br>builder signals: 0<br>upcoming events: 1<ul><li>2026-12-03 WI-IAT 2026: Web Intelligence and Intelligent Agent Technolo</li></ul></div>`)[0];
+                popup_1c7a98503de872ca232de267f0d6acbf.setContent(html_2c844dac1c88efd8c89a9d291be45f9f);
+            
+        
+
+        circle_marker_bf973cea7db67f27ed8dce94921a067e.bindPopup(popup_1c7a98503de872ca232de267f0d6acbf)
+        ;
+
+        
+    
+    
+            var circle_marker_d7081d1bacf4001d5e1e39d610edb8d1 = L.circleMarker(
+                [-37.8142454, 144.9631732],
+                {"bubblingMouseEvents": true, "color": "#1f4e79", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1f4e79", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.5, "stroke": true, "weight": 3}
+            ).addTo(map_a2a5a0f5d20d4927759c1f9b8844ec64);
+        
+    
+        var popup_94250b94a36abc94c6abb73b6f9a5c56 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_6ea4479ad5b9f9c728da818803bd094a = $(`<div id="html_6ea4479ad5b9f9c728da818803bd094a" style="width: 100.0%; height: 100.0%;"><b>Melbourne, Australia</b><br>builder signals: 0<br>upcoming events: 1<ul><li>2026-11-26 AI Engineering Summit Melbourne 2026</li></ul></div>`)[0];
+                popup_94250b94a36abc94c6abb73b6f9a5c56.setContent(html_6ea4479ad5b9f9c728da818803bd094a);
+            
+        
+
+        circle_marker_d7081d1bacf4001d5e1e39d610edb8d1.bindPopup(popup_94250b94a36abc94c6abb73b6f9a5c56)
+        ;
+
+        
+    
+    
+            var circle_marker_98df059d25408ee3652cdf961132776b = L.circleMarker(
+                [41.006381, 28.9758715],
+                {"bubblingMouseEvents": true, "color": "#1f4e79", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1f4e79", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.478, "stroke": true, "weight": 3}
+            ).addTo(map_a2a5a0f5d20d4927759c1f9b8844ec64);
+        
+    
+        var popup_53b6e2b542ea775a9e54735e9856457a = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_e631c5c35c80c7e38045e30c3c68c70b = $(`<div id="html_e631c5c35c80c7e38045e30c3c68c70b" style="width: 100.0%; height: 100.0%;"><b>Istanbul, Turkey</b><br>builder signals: 1<br>upcoming events: 0</div>`)[0];
+                popup_53b6e2b542ea775a9e54735e9856457a.setContent(html_e631c5c35c80c7e38045e30c3c68c70b);
+            
+        
+
+        circle_marker_98df059d25408ee3652cdf961132776b.bindPopup(popup_53b6e2b542ea775a9e54735e9856457a)
+        ;
+
+        
+    
+    
+            var circle_marker_d3e4a61550b550bb1a7f16af42ab7c90 = L.circleMarker(
+                [37.5666791, 126.9782914],
+                {"bubblingMouseEvents": true, "color": "#1f4e79", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1f4e79", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.0, "stroke": true, "weight": 3}
+            ).addTo(map_a2a5a0f5d20d4927759c1f9b8844ec64);
+        
+    
+        var popup_1271d014eb8b17e003783972ff58b9da = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_0aa93f104ce886e2cb161f5d22693d27 = $(`<div id="html_0aa93f104ce886e2cb161f5d22693d27" style="width: 100.0%; height: 100.0%;"><b>Seoul, South Korea</b><br>builder signals: 3<br>upcoming events: 0</div>`)[0];
+                popup_1271d014eb8b17e003783972ff58b9da.setContent(html_0aa93f104ce886e2cb161f5d22693d27);
+            
+        
+
+        circle_marker_d3e4a61550b550bb1a7f16af42ab7c90.bindPopup(popup_1271d014eb8b17e003783972ff58b9da)
+        ;
+
+        
+    
+    
+            var circle_marker_944e3ed29dbab02abff03faeefe4bcb1 = L.circleMarker(
+                [48.8588897, 2.320041],
+                {"bubblingMouseEvents": true, "color": "#1f4e79", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1f4e79", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.0, "stroke": true, "weight": 3}
+            ).addTo(map_a2a5a0f5d20d4927759c1f9b8844ec64);
+        
+    
+        var popup_02cb5bb39c6d4ec92a32d37a505f117a = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_735cbf0b961a102bff2c92b416db9b15 = $(`<div id="html_735cbf0b961a102bff2c92b416db9b15" style="width: 100.0%; height: 100.0%;"><b>Paris, France</b><br>builder signals: 2<br>upcoming events: 0</div>`)[0];
+                popup_02cb5bb39c6d4ec92a32d37a505f117a.setContent(html_735cbf0b961a102bff2c92b416db9b15);
+            
+        
+
+        circle_marker_944e3ed29dbab02abff03faeefe4bcb1.bindPopup(popup_02cb5bb39c6d4ec92a32d37a505f117a)
+        ;
+
+        
+    
+    
+            var circle_marker_a83101dfb0cd454e2ba86a352e205083 = L.circleMarker(
+                [47.6038321, -122.330062],
+                {"bubblingMouseEvents": true, "color": "#1f4e79", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1f4e79", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.0, "stroke": true, "weight": 3}
+            ).addTo(map_a2a5a0f5d20d4927759c1f9b8844ec64);
+        
+    
+        var popup_b82cd8331df1e2df4afc5cd65ac87d94 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_c03d14e9058df79e322ceebcace9ea08 = $(`<div id="html_c03d14e9058df79e322ceebcace9ea08" style="width: 100.0%; height: 100.0%;"><b>Seattle, Washington</b><br>builder signals: 2<br>upcoming events: 0</div>`)[0];
+                popup_b82cd8331df1e2df4afc5cd65ac87d94.setContent(html_c03d14e9058df79e322ceebcace9ea08);
+            
+        
+
+        circle_marker_a83101dfb0cd454e2ba86a352e205083.bindPopup(popup_b82cd8331df1e2df4afc5cd65ac87d94)
+        ;
+
+        
+    
+    
+            var circle_marker_90ab6ad5fb014ca85eed076ac75a22d2 = L.circleMarker(
+                [55.7558, 37.6173],
+                {"bubblingMouseEvents": true, "color": "#1f4e79", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1f4e79", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.0, "stroke": true, "weight": 3}
+            ).addTo(map_a2a5a0f5d20d4927759c1f9b8844ec64);
+        
+    
+        var popup_3e099a574f97d00760c1d75dc4618344 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_99ffc527c584f1cf1db5be6fdb05ca76 = $(`<div id="html_99ffc527c584f1cf1db5be6fdb05ca76" style="width: 100.0%; height: 100.0%;"><b>Moscow, Russia</b><br>builder signals: 1<br>upcoming events: 0</div>`)[0];
+                popup_3e099a574f97d00760c1d75dc4618344.setContent(html_99ffc527c584f1cf1db5be6fdb05ca76);
+            
+        
+
+        circle_marker_90ab6ad5fb014ca85eed076ac75a22d2.bindPopup(popup_3e099a574f97d00760c1d75dc4618344)
+        ;
+
+        
+    
+    
+            var circle_marker_3ebe1b29a33592e74b69e288fa9bc533 = L.circleMarker(
+                [34.7743988, 32.4231586],
+                {"bubblingMouseEvents": true, "color": "#1f4e79", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1f4e79", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.0, "stroke": true, "weight": 3}
+            ).addTo(map_a2a5a0f5d20d4927759c1f9b8844ec64);
+        
+    
+        var popup_e1ce2c13cdf351abd3043fd5c7d7236c = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_c3b8b7d634d0d2337fc6badf5867fd13 = $(`<div id="html_c3b8b7d634d0d2337fc6badf5867fd13" style="width: 100.0%; height: 100.0%;"><b>Paphos, Cyprus</b><br>builder signals: 1<br>upcoming events: 0</div>`)[0];
+                popup_e1ce2c13cdf351abd3043fd5c7d7236c.setContent(html_c3b8b7d634d0d2337fc6badf5867fd13);
+            
+        
+
+        circle_marker_3ebe1b29a33592e74b69e288fa9bc533.bindPopup(popup_e1ce2c13cdf351abd3043fd5c7d7236c)
+        ;
+
+        
+    
+    
+            var circle_marker_beeb0468ca8fdf4c97950639115a5d75 = L.circleMarker(
+                [42.1294712, -80.0852695],
+                {"bubblingMouseEvents": true, "color": "#1f4e79", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1f4e79", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.0, "stroke": true, "weight": 3}
+            ).addTo(map_a2a5a0f5d20d4927759c1f9b8844ec64);
+        
+    
+        var popup_9abd96a21f679678f0cefca1d5f8ae69 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_75570acb2d0512b068f7cd464d9e547c = $(`<div id="html_75570acb2d0512b068f7cd464d9e547c" style="width: 100.0%; height: 100.0%;"><b>Erie, Pennsylvania</b><br>builder signals: 1<br>upcoming events: 0</div>`)[0];
+                popup_9abd96a21f679678f0cefca1d5f8ae69.setContent(html_75570acb2d0512b068f7cd464d9e547c);
+            
+        
+
+        circle_marker_beeb0468ca8fdf4c97950639115a5d75.bindPopup(popup_9abd96a21f679678f0cefca1d5f8ae69)
+        ;
+
+        
+    
+    
+            var circle_marker_13a1a298fa7a670f336eb363299b0da1 = L.circleMarker(
+                [22.3193, 114.1694],
+                {"bubblingMouseEvents": true, "color": "#1f4e79", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1f4e79", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.0, "stroke": true, "weight": 3}
+            ).addTo(map_a2a5a0f5d20d4927759c1f9b8844ec64);
+        
+    
+        var popup_8f6e3ccc8e5a01a706743f7c354144ad = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_a120c7d20fddd67b4ea299ce4c293550 = $(`<div id="html_a120c7d20fddd67b4ea299ce4c293550" style="width: 100.0%; height: 100.0%;"><b>Hong Kong</b><br>builder signals: 2<br>upcoming events: 0</div>`)[0];
+                popup_8f6e3ccc8e5a01a706743f7c354144ad.setContent(html_a120c7d20fddd67b4ea299ce4c293550);
+            
+        
+
+        circle_marker_13a1a298fa7a670f336eb363299b0da1.bindPopup(popup_8f6e3ccc8e5a01a706743f7c354144ad)
+        ;
+
+        
+    
+    
+            var circle_marker_73274742ec1691ca015eb90863a10073 = L.circleMarker(
+                [36.8002068, 10.1857757],
+                {"bubblingMouseEvents": true, "color": "#1f4e79", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1f4e79", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.0, "stroke": true, "weight": 3}
+            ).addTo(map_a2a5a0f5d20d4927759c1f9b8844ec64);
+        
+    
+        var popup_15db17453b789fd9ef07b5e4b357f825 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_f1aa5ac1ecd8aa2ab19f104389a217ef = $(`<div id="html_f1aa5ac1ecd8aa2ab19f104389a217ef" style="width: 100.0%; height: 100.0%;"><b>Tunis, Tunisia</b><br>builder signals: 1<br>upcoming events: 0</div>`)[0];
+                popup_15db17453b789fd9ef07b5e4b357f825.setContent(html_f1aa5ac1ecd8aa2ab19f104389a217ef);
+            
+        
+
+        circle_marker_73274742ec1691ca015eb90863a10073.bindPopup(popup_15db17453b789fd9ef07b5e4b357f825)
+        ;
+
+        
+    
+    
+            var circle_marker_f1dd612dc64354e6d8acc3d496c6356d = L.circleMarker(
+                [41.8755616, -87.6244212],
+                {"bubblingMouseEvents": true, "color": "#1f4e79", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1f4e79", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.0, "stroke": true, "weight": 3}
+            ).addTo(map_a2a5a0f5d20d4927759c1f9b8844ec64);
+        
+    
+        var popup_918832bd389ad42918adbc1a7ec290ad = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_a4c995a352d1d640ff00cf1984ef6f1a = $(`<div id="html_a4c995a352d1d640ff00cf1984ef6f1a" style="width: 100.0%; height: 100.0%;"><b>Chicago, Illinois</b><br>builder signals: 1<br>upcoming events: 0</div>`)[0];
+                popup_918832bd389ad42918adbc1a7ec290ad.setContent(html_a4c995a352d1d640ff00cf1984ef6f1a);
+            
+        
+
+        circle_marker_f1dd612dc64354e6d8acc3d496c6356d.bindPopup(popup_918832bd389ad42918adbc1a7ec290ad)
+        ;
+
+        
+    
+    
+            var circle_marker_8b21a62f671bf023e774c88d01ebec54 = L.circleMarker(
+                [48.1371079, 11.5753822],
+                {"bubblingMouseEvents": true, "color": "#1f4e79", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1f4e79", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.0, "stroke": true, "weight": 3}
+            ).addTo(map_a2a5a0f5d20d4927759c1f9b8844ec64);
+        
+    
+        var popup_65809a1f2f02d28bab2d242aefdad29a = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_311a6bc648519117e7b2f9348408a815 = $(`<div id="html_311a6bc648519117e7b2f9348408a815" style="width: 100.0%; height: 100.0%;"><b>Munich, Germany</b><br>builder signals: 1<br>upcoming events: 0</div>`)[0];
+                popup_65809a1f2f02d28bab2d242aefdad29a.setContent(html_311a6bc648519117e7b2f9348408a815);
+            
+        
+
+        circle_marker_8b21a62f671bf023e774c88d01ebec54.bindPopup(popup_65809a1f2f02d28bab2d242aefdad29a)
+        ;
+
+        
+    
+    
+            var circle_marker_132ec557d92b3c3842e491b487ee8604 = L.circleMarker(
+                [39.9042, 116.4074],
+                {"bubblingMouseEvents": true, "color": "#1f4e79", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1f4e79", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.0, "stroke": true, "weight": 3}
+            ).addTo(map_a2a5a0f5d20d4927759c1f9b8844ec64);
+        
+    
+        var popup_ebfa8f3610bfbccebb9d65835cb5785e = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_66933dd8b233102bc61af1d426c6a8fb = $(`<div id="html_66933dd8b233102bc61af1d426c6a8fb" style="width: 100.0%; height: 100.0%;"><b>Beijing, China</b><br>builder signals: 3<br>upcoming events: 0</div>`)[0];
+                popup_ebfa8f3610bfbccebb9d65835cb5785e.setContent(html_66933dd8b233102bc61af1d426c6a8fb);
+            
+        
+
+        circle_marker_132ec557d92b3c3842e491b487ee8604.bindPopup(popup_ebfa8f3610bfbccebb9d65835cb5785e)
+        ;
+
+        
+    
+    
+            var circle_marker_07f4bd164ed89cf6ecf5c5db3440fe9c = L.circleMarker(
+                [40.0502623, -105.049981],
+                {"bubblingMouseEvents": true, "color": "#1f4e79", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1f4e79", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.0, "stroke": true, "weight": 3}
+            ).addTo(map_a2a5a0f5d20d4927759c1f9b8844ec64);
+        
+    
+        var popup_fc3aa45f29e332b5d8e5755205ab3207 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_91946ce5fa187e30cb5b2e6549456ba3 = $(`<div id="html_91946ce5fa187e30cb5b2e6549456ba3" style="width: 100.0%; height: 100.0%;"><b>Erie, Colorado</b><br>builder signals: 1<br>upcoming events: 0</div>`)[0];
+                popup_fc3aa45f29e332b5d8e5755205ab3207.setContent(html_91946ce5fa187e30cb5b2e6549456ba3);
+            
+        
+
+        circle_marker_07f4bd164ed89cf6ecf5c5db3440fe9c.bindPopup(popup_fc3aa45f29e332b5d8e5755205ab3207)
+        ;
+
+        
+    
+    
+            var circle_marker_a4cd7381a3b130498adff9d3d5a114a7 = L.circleMarker(
+                [48.2083537, 16.3725042],
+                {"bubblingMouseEvents": true, "color": "#1f4e79", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1f4e79", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.0, "stroke": true, "weight": 3}
+            ).addTo(map_a2a5a0f5d20d4927759c1f9b8844ec64);
+        
+    
+        var popup_31d346e6f0ab78d8bddb7b5057764de5 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_f0ed7a881fd3ebb844dd554e9266f56d = $(`<div id="html_f0ed7a881fd3ebb844dd554e9266f56d" style="width: 100.0%; height: 100.0%;"><b>Vienna, Austria</b><br>builder signals: 2<br>upcoming events: 0</div>`)[0];
+                popup_31d346e6f0ab78d8bddb7b5057764de5.setContent(html_f0ed7a881fd3ebb844dd554e9266f56d);
+            
+        
+
+        circle_marker_a4cd7381a3b130498adff9d3d5a114a7.bindPopup(popup_31d346e6f0ab78d8bddb7b5057764de5)
+        ;
+
+        
+    
+    
+            var circle_marker_d05de9cc9b8ef485ed4b574dd2360a30 = L.circleMarker(
+                [27.9963899, 120.695345],
+                {"bubblingMouseEvents": true, "color": "#1f4e79", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1f4e79", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.0, "stroke": true, "weight": 3}
+            ).addTo(map_a2a5a0f5d20d4927759c1f9b8844ec64);
+        
+    
+        var popup_e12bfb5ee9d3b5e44a50f72194eb118b = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_5c6ff1a1888c32c2452d47b9475cd3fc = $(`<div id="html_5c6ff1a1888c32c2452d47b9475cd3fc" style="width: 100.0%; height: 100.0%;"><b>Wenzhou, China</b><br>builder signals: 1<br>upcoming events: 0</div>`)[0];
+                popup_e12bfb5ee9d3b5e44a50f72194eb118b.setContent(html_5c6ff1a1888c32c2452d47b9475cd3fc);
+            
+        
+
+        circle_marker_d05de9cc9b8ef485ed4b574dd2360a30.bindPopup(popup_e12bfb5ee9d3b5e44a50f72194eb118b)
+        ;
+
+        
+    
+    
+            var circle_marker_9acc197cb7c0447927cea1c6d4d29f64 = L.circleMarker(
+                [-1.45056, -48.4682453],
+                {"bubblingMouseEvents": true, "color": "#1f4e79", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1f4e79", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.0, "stroke": true, "weight": 3}
+            ).addTo(map_a2a5a0f5d20d4927759c1f9b8844ec64);
+        
+    
+        var popup_6bfcc02da5b08756370ccb3518f16e9c = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_ce7f8f1526e8731fdde48f25e745353b = $(`<div id="html_ce7f8f1526e8731fdde48f25e745353b" style="width: 100.0%; height: 100.0%;"><b>Belém, Brazil</b><br>builder signals: 1<br>upcoming events: 0</div>`)[0];
+                popup_6bfcc02da5b08756370ccb3518f16e9c.setContent(html_ce7f8f1526e8731fdde48f25e745353b);
+            
+        
+
+        circle_marker_9acc197cb7c0447927cea1c6d4d29f64.bindPopup(popup_6bfcc02da5b08756370ccb3518f16e9c)
+        ;
+
+        
+    
+    
+            var circle_marker_c6d8d93d9d459cdfae4957cb951c4fe1 = L.circleMarker(
+                [37.3705437, -121.9670806],
+                {"bubblingMouseEvents": true, "color": "#1f4e79", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1f4e79", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.0, "stroke": true, "weight": 3}
+            ).addTo(map_a2a5a0f5d20d4927759c1f9b8844ec64);
+        
+    
+        var popup_5365cc2668e5b9c0cf2d0c45289b0838 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_0e19b3a336442e6192f8b3e4838cd51b = $(`<div id="html_0e19b3a336442e6192f8b3e4838cd51b" style="width: 100.0%; height: 100.0%;"><b>Santa Clara, California</b><br>builder signals: 1<br>upcoming events: 0</div>`)[0];
+                popup_5365cc2668e5b9c0cf2d0c45289b0838.setContent(html_0e19b3a336442e6192f8b3e4838cd51b);
+            
+        
+
+        circle_marker_c6d8d93d9d459cdfae4957cb951c4fe1.bindPopup(popup_5365cc2668e5b9c0cf2d0c45289b0838)
+        ;
+
+        
+    
+    
+            var circle_marker_3cc4ef8204506f4f4e57839aeec0112d = L.circleMarker(
+                [44.8153318, 20.4456588],
+                {"bubblingMouseEvents": true, "color": "#1f4e79", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1f4e79", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.0, "stroke": true, "weight": 3}
+            ).addTo(map_a2a5a0f5d20d4927759c1f9b8844ec64);
+        
+    
+        var popup_7807ceb2c0395b84b28df55f1cc6e5c8 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_137749e9777f2fe9ea8c57fe2b630ea4 = $(`<div id="html_137749e9777f2fe9ea8c57fe2b630ea4" style="width: 100.0%; height: 100.0%;"><b>Belgrade, Serbia</b><br>builder signals: 1<br>upcoming events: 0</div>`)[0];
+                popup_7807ceb2c0395b84b28df55f1cc6e5c8.setContent(html_137749e9777f2fe9ea8c57fe2b630ea4);
+            
+        
+
+        circle_marker_3cc4ef8204506f4f4e57839aeec0112d.bindPopup(popup_7807ceb2c0395b84b28df55f1cc6e5c8)
+        ;
+
+        
+    
+    
+            var circle_marker_7047e9a21c113117c9b5f9c7170b8bb5 = L.circleMarker(
+                [52.3730796, 4.8924534],
+                {"bubblingMouseEvents": true, "color": "#1f4e79", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1f4e79", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.0, "stroke": true, "weight": 3}
+            ).addTo(map_a2a5a0f5d20d4927759c1f9b8844ec64);
+        
+    
+        var popup_a3ce4d68fa3eaccd013cb1417623c210 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_a1a6c48f572633339ce3c6f5434f0010 = $(`<div id="html_a1a6c48f572633339ce3c6f5434f0010" style="width: 100.0%; height: 100.0%;"><b>Amsterdam, Netherlands</b><br>builder signals: 1<br>upcoming events: 0</div>`)[0];
+                popup_a3ce4d68fa3eaccd013cb1417623c210.setContent(html_a1a6c48f572633339ce3c6f5434f0010);
+            
+        
+
+        circle_marker_7047e9a21c113117c9b5f9c7170b8bb5.bindPopup(popup_a3ce4d68fa3eaccd013cb1417623c210)
+        ;
+
+        
+    
+    
+            var circle_marker_39b0615848e489686a594bb36af70534 = L.circleMarker(
+                [42.3315509, -83.0466403],
+                {"bubblingMouseEvents": true, "color": "#1f4e79", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1f4e79", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.0, "stroke": true, "weight": 3}
+            ).addTo(map_a2a5a0f5d20d4927759c1f9b8844ec64);
+        
+    
+        var popup_4e1b4b3749d388a08d795113daaf6f18 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_40d72cb087c4ac67eafbadcda3af6e86 = $(`<div id="html_40d72cb087c4ac67eafbadcda3af6e86" style="width: 100.0%; height: 100.0%;"><b>Detroit, Michigan</b><br>builder signals: 2<br>upcoming events: 0</div>`)[0];
+                popup_4e1b4b3749d388a08d795113daaf6f18.setContent(html_40d72cb087c4ac67eafbadcda3af6e86);
+            
+        
+
+        circle_marker_39b0615848e489686a594bb36af70534.bindPopup(popup_4e1b4b3749d388a08d795113daaf6f18)
+        ;
+
+        
+    
+    
+            var circle_marker_08fe843300c4fe2151972ace74be7d8d = L.circleMarker(
+                [40.7596198, -111.886797],
+                {"bubblingMouseEvents": true, "color": "#1f4e79", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1f4e79", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.0, "stroke": true, "weight": 3}
+            ).addTo(map_a2a5a0f5d20d4927759c1f9b8844ec64);
+        
+    
+        var popup_2eb97f0a3c91572ae22606d7dd8b3acc = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_1e5116beb98fc0a361b3b34261458442 = $(`<div id="html_1e5116beb98fc0a361b3b34261458442" style="width: 100.0%; height: 100.0%;"><b>Salt Lake City, Utah</b><br>builder signals: 1<br>upcoming events: 0</div>`)[0];
+                popup_2eb97f0a3c91572ae22606d7dd8b3acc.setContent(html_1e5116beb98fc0a361b3b34261458442);
+            
+        
+
+        circle_marker_08fe843300c4fe2151972ace74be7d8d.bindPopup(popup_2eb97f0a3c91572ae22606d7dd8b3acc)
+        ;
+
+        
+    
+    
+            var circle_marker_e534ac5c2076a5b5bdabe8c57ee1b0c0 = L.circleMarker(
+                [41.6509502, 41.6360085],
+                {"bubblingMouseEvents": true, "color": "#1f4e79", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1f4e79", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.0, "stroke": true, "weight": 3}
+            ).addTo(map_a2a5a0f5d20d4927759c1f9b8844ec64);
+        
+    
+        var popup_efeb06d241ab14cf8cab2b19ba0eb639 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_8b927a311f40c3ffd9714ee26c707fc9 = $(`<div id="html_8b927a311f40c3ffd9714ee26c707fc9" style="width: 100.0%; height: 100.0%;"><b>Batumi, Georgia</b><br>builder signals: 1<br>upcoming events: 0</div>`)[0];
+                popup_efeb06d241ab14cf8cab2b19ba0eb639.setContent(html_8b927a311f40c3ffd9714ee26c707fc9);
+            
+        
+
+        circle_marker_e534ac5c2076a5b5bdabe8c57ee1b0c0.bindPopup(popup_efeb06d241ab14cf8cab2b19ba0eb639)
+        ;
+
+        
+    
+    
+            var circle_marker_c0bb41c1bd576f8c3e3c4a6fa76319b5 = L.circleMarker(
+                [45.2551338, 19.8451756],
+                {"bubblingMouseEvents": true, "color": "#1f4e79", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1f4e79", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.0, "stroke": true, "weight": 3}
+            ).addTo(map_a2a5a0f5d20d4927759c1f9b8844ec64);
+        
+    
+        var popup_e6a1328af6202e2d2d7000074b2563ed = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_e6c29e4ea1ef60a027186f49f731529d = $(`<div id="html_e6c29e4ea1ef60a027186f49f731529d" style="width: 100.0%; height: 100.0%;"><b>Novi Sad, Serbia</b><br>builder signals: 1<br>upcoming events: 0</div>`)[0];
+                popup_e6a1328af6202e2d2d7000074b2563ed.setContent(html_e6c29e4ea1ef60a027186f49f731529d);
+            
+        
+
+        circle_marker_c0bb41c1bd576f8c3e3c4a6fa76319b5.bindPopup(popup_e6a1328af6202e2d2d7000074b2563ed)
+        ;
+
+        
+    
+    
+            var circle_marker_11dc6c39503efdde24b2f7e5e140d130 = L.circleMarker(
+                [39.3600586, -84.309939],
+                {"bubblingMouseEvents": true, "color": "#1f4e79", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1f4e79", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.0, "stroke": true, "weight": 3}
+            ).addTo(map_a2a5a0f5d20d4927759c1f9b8844ec64);
+        
+    
+        var popup_c76d4318e684d95dfb2ae543acd45d4c = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_18a6495c6caaf850beb5b5d612272419 = $(`<div id="html_18a6495c6caaf850beb5b5d612272419" style="width: 100.0%; height: 100.0%;"><b>Mason, Ohio</b><br>builder signals: 1<br>upcoming events: 0</div>`)[0];
+                popup_c76d4318e684d95dfb2ae543acd45d4c.setContent(html_18a6495c6caaf850beb5b5d612272419);
+            
+        
+
+        circle_marker_11dc6c39503efdde24b2f7e5e140d130.bindPopup(popup_c76d4318e684d95dfb2ae543acd45d4c)
+        ;
+
+        
+    
+    
+            var circle_marker_bade5c5a013397cbe934dc1b70ea61d1 = L.circleMarker(
+                [51.4485569, 5.4501225],
+                {"bubblingMouseEvents": true, "color": "#1f4e79", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1f4e79", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.0, "stroke": true, "weight": 3}
+            ).addTo(map_a2a5a0f5d20d4927759c1f9b8844ec64);
+        
+    
+        var popup_b6d26f4c58cfa68788cbf7006c7f1c00 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_980681d50650470a52aaf11f7217c344 = $(`<div id="html_980681d50650470a52aaf11f7217c344" style="width: 100.0%; height: 100.0%;"><b>Eindhoven, Netherlands</b><br>builder signals: 1<br>upcoming events: 0</div>`)[0];
+                popup_b6d26f4c58cfa68788cbf7006c7f1c00.setContent(html_980681d50650470a52aaf11f7217c344);
+            
+        
+
+        circle_marker_bade5c5a013397cbe934dc1b70ea61d1.bindPopup(popup_b6d26f4c58cfa68788cbf7006c7f1c00)
+        ;
+
+        
+    
+    
+            var circle_marker_6692845da4e705beeda9f54d2276256a = L.circleMarker(
+                [55.6052931, 13.0001566],
+                {"bubblingMouseEvents": true, "color": "#1f4e79", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1f4e79", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.0, "stroke": true, "weight": 3}
+            ).addTo(map_a2a5a0f5d20d4927759c1f9b8844ec64);
+        
+    
+        var popup_aeb8d88d30e9530ff547f068e83a2588 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_750b293ca59de52b3a4833b5d508e958 = $(`<div id="html_750b293ca59de52b3a4833b5d508e958" style="width: 100.0%; height: 100.0%;"><b>Malmö, Sweden</b><br>builder signals: 1<br>upcoming events: 0</div>`)[0];
+                popup_aeb8d88d30e9530ff547f068e83a2588.setContent(html_750b293ca59de52b3a4833b5d508e958);
+            
+        
+
+        circle_marker_6692845da4e705beeda9f54d2276256a.bindPopup(popup_aeb8d88d30e9530ff547f068e83a2588)
+        ;
+
+        
+    
+    
+            var circle_marker_3dae4f60f143d09ac45f0ab8fb172002 = L.circleMarker(
+                [-6.1713528, 106.6405835],
+                {"bubblingMouseEvents": true, "color": "#1f4e79", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1f4e79", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.0, "stroke": true, "weight": 3}
+            ).addTo(map_a2a5a0f5d20d4927759c1f9b8844ec64);
+        
+    
+        var popup_d9cbb1bbf8b48a0277f1404deff2135e = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_acd3e721bd678dcaf7871a3a3ba16834 = $(`<div id="html_acd3e721bd678dcaf7871a3a3ba16834" style="width: 100.0%; height: 100.0%;"><b>Tangerang, Indonesia</b><br>builder signals: 1<br>upcoming events: 0</div>`)[0];
+                popup_d9cbb1bbf8b48a0277f1404deff2135e.setContent(html_acd3e721bd678dcaf7871a3a3ba16834);
+            
+        
+
+        circle_marker_3dae4f60f143d09ac45f0ab8fb172002.bindPopup(popup_d9cbb1bbf8b48a0277f1404deff2135e)
+        ;
+
+        
+    
+    
+            var circle_marker_6f05fad2883e7b0fcc7d64cfbd40f0b3 = L.circleMarker(
+                [38.7077507, -9.1365919],
+                {"bubblingMouseEvents": true, "color": "#1f4e79", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1f4e79", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.0, "stroke": true, "weight": 3}
+            ).addTo(map_a2a5a0f5d20d4927759c1f9b8844ec64);
+        
+    
+        var popup_7a498b748e68442909e6181e1b29aebc = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_53644c9676cdb02a97ce56e94d3465ff = $(`<div id="html_53644c9676cdb02a97ce56e94d3465ff" style="width: 100.0%; height: 100.0%;"><b>Lisbon, Portugal</b><br>builder signals: 1<br>upcoming events: 0</div>`)[0];
+                popup_7a498b748e68442909e6181e1b29aebc.setContent(html_53644c9676cdb02a97ce56e94d3465ff);
+            
+        
+
+        circle_marker_6f05fad2883e7b0fcc7d64cfbd40f0b3.bindPopup(popup_7a498b748e68442909e6181e1b29aebc)
+        ;
+
+        
+    
+    
+            var circle_marker_a95f916acd8114444eb80cc3790e3938 = L.circleMarker(
+                [47.6464362, 9.1725621],
+                {"bubblingMouseEvents": true, "color": "#1f4e79", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1f4e79", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.0, "stroke": true, "weight": 3}
+            ).addTo(map_a2a5a0f5d20d4927759c1f9b8844ec64);
+        
+    
+        var popup_d986d995affb57517376373dd4c4adb8 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_e0291a61ddf3227d2bfde54e55a43837 = $(`<div id="html_e0291a61ddf3227d2bfde54e55a43837" style="width: 100.0%; height: 100.0%;"><b>Kreuzlingen, Switzerland</b><br>builder signals: 1<br>upcoming events: 0</div>`)[0];
+                popup_d986d995affb57517376373dd4c4adb8.setContent(html_e0291a61ddf3227d2bfde54e55a43837);
+            
+        
+
+        circle_marker_a95f916acd8114444eb80cc3790e3938.bindPopup(popup_d986d995affb57517376373dd4c4adb8)
+        ;
+
+        
+    
+    
+            var circle_marker_bd9f38092020470c82c595020cf14786 = L.circleMarker(
+                [30.2489634, 120.2052342],
+                {"bubblingMouseEvents": true, "color": "#1f4e79", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1f4e79", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.0, "stroke": true, "weight": 3}
+            ).addTo(map_a2a5a0f5d20d4927759c1f9b8844ec64);
+        
+    
+        var popup_007e55380b0280876d9dd6ce3d1ad601 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_c2e45f1bf541edd116a111aff228c1af = $(`<div id="html_c2e45f1bf541edd116a111aff228c1af" style="width: 100.0%; height: 100.0%;"><b>Hangzhou City, China</b><br>builder signals: 2<br>upcoming events: 0</div>`)[0];
+                popup_007e55380b0280876d9dd6ce3d1ad601.setContent(html_c2e45f1bf541edd116a111aff228c1af);
+            
+        
+
+        circle_marker_bd9f38092020470c82c595020cf14786.bindPopup(popup_007e55380b0280876d9dd6ce3d1ad601)
+        ;
+
+        
+    
+    
+            var circle_marker_50575e0d6214ee641f753d42d0bc55be = L.circleMarker(
+                [50.938361, 6.959974],
+                {"bubblingMouseEvents": true, "color": "#1f4e79", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1f4e79", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.0, "stroke": true, "weight": 3}
+            ).addTo(map_a2a5a0f5d20d4927759c1f9b8844ec64);
+        
+    
+        var popup_f555be86636324575a814ff570bc3b9a = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_e31c7e5c26808eb027487580dfda0df1 = $(`<div id="html_e31c7e5c26808eb027487580dfda0df1" style="width: 100.0%; height: 100.0%;"><b>Cologne, Germany</b><br>builder signals: 1<br>upcoming events: 0</div>`)[0];
+                popup_f555be86636324575a814ff570bc3b9a.setContent(html_e31c7e5c26808eb027487580dfda0df1);
+            
+        
+
+        circle_marker_50575e0d6214ee641f753d42d0bc55be.bindPopup(popup_f555be86636324575a814ff570bc3b9a)
+        ;
+
+        
+    
+    
+            var circle_marker_80c6e51e381f3afb7319388a11a0996e = L.circleMarker(
+                [31.2304, 121.4737],
+                {"bubblingMouseEvents": true, "color": "#1f4e79", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1f4e79", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.0, "stroke": true, "weight": 3}
+            ).addTo(map_a2a5a0f5d20d4927759c1f9b8844ec64);
+        
+    
+        var popup_e9341db69cea4a1350baba086ee664e8 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_a610429ca904bb9c3e37dfa08afd58fc = $(`<div id="html_a610429ca904bb9c3e37dfa08afd58fc" style="width: 100.0%; height: 100.0%;"><b>Shanghai, China</b><br>builder signals: 3<br>upcoming events: 0</div>`)[0];
+                popup_e9341db69cea4a1350baba086ee664e8.setContent(html_a610429ca904bb9c3e37dfa08afd58fc);
+            
+        
+
+        circle_marker_80c6e51e381f3afb7319388a11a0996e.bindPopup(popup_e9341db69cea4a1350baba086ee664e8)
+        ;
+
+        
+    
+    
+            var circle_marker_f1a92b85b4d08ab906eeb16d2e0542c6 = L.circleMarker(
+                [32.0438284, 118.7788631],
+                {"bubblingMouseEvents": true, "color": "#1f4e79", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1f4e79", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.0, "stroke": true, "weight": 3}
+            ).addTo(map_a2a5a0f5d20d4927759c1f9b8844ec64);
+        
+    
+        var popup_d8327b7babec1e76a728b9de6342f0f6 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_d0e76bc6b02a7a9a5e3dcdb2382737cd = $(`<div id="html_d0e76bc6b02a7a9a5e3dcdb2382737cd" style="width: 100.0%; height: 100.0%;"><b>Nanjing City, China</b><br>builder signals: 1<br>upcoming events: 0</div>`)[0];
+                popup_d8327b7babec1e76a728b9de6342f0f6.setContent(html_d0e76bc6b02a7a9a5e3dcdb2382737cd);
+            
+        
+
+        circle_marker_f1a92b85b4d08ab906eeb16d2e0542c6.bindPopup(popup_d8327b7babec1e76a728b9de6342f0f6)
+        ;
+
+        
+    
+    
+            var circle_marker_2c7280892e6e60c79f9b51e9e5fba668 = L.circleMarker(
+                [39.6566257, -104.900937],
+                {"bubblingMouseEvents": true, "color": "#1f4e79", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1f4e79", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.0, "stroke": true, "weight": 3}
+            ).addTo(map_a2a5a0f5d20d4927759c1f9b8844ec64);
+        
+    
+        var popup_c0102fac01e28a291c1eb5276b7cb5c1 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_46191d98b8b21345ede0bc0a6211fcd7 = $(`<div id="html_46191d98b8b21345ede0bc0a6211fcd7" style="width: 100.0%; height: 100.0%;"><b>Denver, Colorado</b><br>builder signals: 1<br>upcoming events: 0</div>`)[0];
+                popup_c0102fac01e28a291c1eb5276b7cb5c1.setContent(html_46191d98b8b21345ede0bc0a6211fcd7);
+            
+        
+
+        circle_marker_2c7280892e6e60c79f9b51e9e5fba668.bindPopup(popup_c0102fac01e28a291c1eb5276b7cb5c1)
+        ;
+
+        
+    
+    
+            var circle_marker_8341a6d6f6407f578cb13fa6439aec9b = L.circleMarker(
+                [3.0289016, 30.9022278],
+                {"bubblingMouseEvents": true, "color": "#1f4e79", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1f4e79", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.0, "stroke": true, "weight": 3}
+            ).addTo(map_a2a5a0f5d20d4927759c1f9b8844ec64);
+        
+    
+        var popup_5185592eddd22521a98e0e2f341424db = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_d6a81c84b19f42e2aa31da0e059100f7 = $(`<div id="html_d6a81c84b19f42e2aa31da0e059100f7" style="width: 100.0%; height: 100.0%;"><b>Arua City, Uganda</b><br>builder signals: 1<br>upcoming events: 0</div>`)[0];
+                popup_5185592eddd22521a98e0e2f341424db.setContent(html_d6a81c84b19f42e2aa31da0e059100f7);
+            
+        
+
+        circle_marker_8341a6d6f6407f578cb13fa6439aec9b.bindPopup(popup_5185592eddd22521a98e0e2f341424db)
+        ;
+
+        
+    
+    
+            var circle_marker_f6ea114930190ada579430a0e5364c21 = L.circleMarker(
+                [-27.542195, 151.9831248],
+                {"bubblingMouseEvents": true, "color": "#1f4e79", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1f4e79", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.0, "stroke": true, "weight": 3}
+            ).addTo(map_a2a5a0f5d20d4927759c1f9b8844ec64);
+        
+    
+        var popup_f58ca5eb229f1118dc91e81403f52a81 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_4e913bb48a1219808845d414e3b4daa0 = $(`<div id="html_4e913bb48a1219808845d414e3b4daa0" style="width: 100.0%; height: 100.0%;"><b>Toowoomba, Australia</b><br>builder signals: 1<br>upcoming events: 0</div>`)[0];
+                popup_f58ca5eb229f1118dc91e81403f52a81.setContent(html_4e913bb48a1219808845d414e3b4daa0);
+            
+        
+
+        circle_marker_f6ea114930190ada579430a0e5364c21.bindPopup(popup_f58ca5eb229f1118dc91e81403f52a81)
+        ;
+
+        
+    
+    
+            var circle_marker_ce24848d7d1d600b1429707f1223113d = L.circleMarker(
+                [39.9622601, -83.0007065],
+                {"bubblingMouseEvents": true, "color": "#1f4e79", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1f4e79", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.0, "stroke": true, "weight": 3}
+            ).addTo(map_a2a5a0f5d20d4927759c1f9b8844ec64);
+        
+    
+        var popup_444a5d2734a57dd182f815d086f07f07 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_c3edc1ccef6042dd7899ecccc992fa8f = $(`<div id="html_c3edc1ccef6042dd7899ecccc992fa8f" style="width: 100.0%; height: 100.0%;"><b>Columbus, Ohio</b><br>builder signals: 1<br>upcoming events: 0</div>`)[0];
+                popup_444a5d2734a57dd182f815d086f07f07.setContent(html_c3edc1ccef6042dd7899ecccc992fa8f);
+            
+        
+
+        circle_marker_ce24848d7d1d600b1429707f1223113d.bindPopup(popup_444a5d2734a57dd182f815d086f07f07)
+        ;
+
+        
+    
+    
+            var circle_marker_9da631c612a19aa8b6d96a6840d5498c = L.circleMarker(
+                [23.485777, 113.523055],
+                {"bubblingMouseEvents": true, "color": "#1f4e79", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1f4e79", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.0, "stroke": true, "weight": 3}
+            ).addTo(map_a2a5a0f5d20d4927759c1f9b8844ec64);
+        
+    
+        var popup_882cdf5231ebd56d2f9384af449b7461 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_2b03d38a51e35c841a0f92ce431dc3a3 = $(`<div id="html_2b03d38a51e35c841a0f92ce431dc3a3" style="width: 100.0%; height: 100.0%;"><b>Guangzhou City, China</b><br>builder signals: 2<br>upcoming events: 0</div>`)[0];
+                popup_882cdf5231ebd56d2f9384af449b7461.setContent(html_2b03d38a51e35c841a0f92ce431dc3a3);
+            
+        
+
+        circle_marker_9da631c612a19aa8b6d96a6840d5498c.bindPopup(popup_882cdf5231ebd56d2f9384af449b7461)
+        ;
+
+        
+    
+    
+            var circle_marker_1f0b8ecda6a841f2ab0b07296ffe4450 = L.circleMarker(
+                [47.6694141, -122.1238767],
+                {"bubblingMouseEvents": true, "color": "#1f4e79", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1f4e79", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.0, "stroke": true, "weight": 3}
+            ).addTo(map_a2a5a0f5d20d4927759c1f9b8844ec64);
+        
+    
+        var popup_cd66f5194e2700d82ab990120b689368 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_eb67adecde05fc5dbdde24855dafe3b3 = $(`<div id="html_eb67adecde05fc5dbdde24855dafe3b3" style="width: 100.0%; height: 100.0%;"><b>Redmond, Washington</b><br>builder signals: 1<br>upcoming events: 0</div>`)[0];
+                popup_cd66f5194e2700d82ab990120b689368.setContent(html_eb67adecde05fc5dbdde24855dafe3b3);
+            
+        
+
+        circle_marker_1f0b8ecda6a841f2ab0b07296ffe4450.bindPopup(popup_cd66f5194e2700d82ab990120b689368)
+        ;
+
+        
+    
+    
+            var circle_marker_20ea0294e98fadf971e24672319bdc5d = L.circleMarker(
+                [32.8458529, -117.2575702],
+                {"bubblingMouseEvents": true, "color": "#1f4e79", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1f4e79", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.0, "stroke": true, "weight": 3}
+            ).addTo(map_a2a5a0f5d20d4927759c1f9b8844ec64);
+        
+    
+        var popup_fb54aea467cc1b8241b4c5d044c368ac = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_4ca22bc7032f6b28655de5749bc5e59f = $(`<div id="html_4ca22bc7032f6b28655de5749bc5e59f" style="width: 100.0%; height: 100.0%;"><b>San Diego, California</b><br>builder signals: 1<br>upcoming events: 0</div>`)[0];
+                popup_fb54aea467cc1b8241b4c5d044c368ac.setContent(html_4ca22bc7032f6b28655de5749bc5e59f);
+            
+        
+
+        circle_marker_20ea0294e98fadf971e24672319bdc5d.bindPopup(popup_fb54aea467cc1b8241b4c5d044c368ac)
+        ;
+
+        
+    
+    
+            var circle_marker_c39859243e99fda6801d2bfee5ced2bc = L.circleMarker(
+                [41.3945898, 2.1745957],
+                {"bubblingMouseEvents": true, "color": "#1f4e79", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1f4e79", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.0, "stroke": true, "weight": 3}
+            ).addTo(map_a2a5a0f5d20d4927759c1f9b8844ec64);
+        
+    
+        var popup_75d94e0992462ab493101edbf57d57ce = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_e0cd4da10d7ed476cfb8af8104934c17 = $(`<div id="html_e0cd4da10d7ed476cfb8af8104934c17" style="width: 100.0%; height: 100.0%;"><b>Barcelona, Spain</b><br>builder signals: 1<br>upcoming events: 0</div>`)[0];
+                popup_75d94e0992462ab493101edbf57d57ce.setContent(html_e0cd4da10d7ed476cfb8af8104934c17);
+            
+        
+
+        circle_marker_c39859243e99fda6801d2bfee5ced2bc.bindPopup(popup_75d94e0992462ab493101edbf57d57ce)
+        ;
+
+        
+    
+    
+            var circle_marker_60d5fb3b8a2f0bad13b4bcafc6482d8a = L.circleMarker(
+                [31.733299, 118.8715222],
+                {"bubblingMouseEvents": true, "color": "#1f4e79", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1f4e79", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.0, "stroke": true, "weight": 3}
+            ).addTo(map_a2a5a0f5d20d4927759c1f9b8844ec64);
+        
+    
+        var popup_9b4a2cfd0d73b78ba4d7d6974c980758 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_7b7f6f6fc86bde7b127f4e0c33de819c = $(`<div id="html_7b7f6f6fc86bde7b127f4e0c33de819c" style="width: 100.0%; height: 100.0%;"><b>Jiangning District, China</b><br>builder signals: 1<br>upcoming events: 0</div>`)[0];
+                popup_9b4a2cfd0d73b78ba4d7d6974c980758.setContent(html_7b7f6f6fc86bde7b127f4e0c33de819c);
+            
+        
+
+        circle_marker_60d5fb3b8a2f0bad13b4bcafc6482d8a.bindPopup(popup_9b4a2cfd0d73b78ba4d7d6974c980758)
+        ;
+
+        
+    
+</script>
+</html>

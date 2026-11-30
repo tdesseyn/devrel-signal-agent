@@ -1,0 +1,284 @@
+# ICP config for the DevRel Signal Agent.
+# Fork this file to point the agent at any developer product.
+# Everything product-specific lives here; the code is generic.
+
+product:
+  name: Nimble
+  one_liner: "Live web search, extraction and research agents for AI agents"
+  docs_url: https://docs.nimbleway.com
+  # Used only inside human-approved drafts, so the advocate always discloses who they work for.
+  disclosure: "full disclosure, i work on devrel at Nimble"
+
+# Who is "us" and who is a competitor, matched on the URL (domain or GitHub owner).
+# Our own pages are dropped. Competitor pages become "competitor_watch" (content gaps),
+# not outreach targets.
+landscape:
+  self: [nimbleway, nimble-way]
+  competitors: [tavily, exa.ai, exa-labs, serpapi, firecrawl, mendableai, brightdata, luminati,
+                apify, scrapingbee, oxylabs, scraperapi, zenrows, jina-ai, browserbase, context.dev, dat.ai]
+
+icp:
+  description: "Developers building AI agents that need live, structured web data"
+  lookback_days: 90
+
+# Where the agent looks. Each query is one Nimble Search call (cached).
+nimble_search:
+  max_results: 10
+  queries:
+    - channel: reddit
+      query: "AI agent web scraping keeps getting blocked need live web data"
+      include_domains: [reddit.com]
+    - channel: reddit
+      query: "best search API for LLM agents tavily vs serpapi vs exa"
+      include_domains: [reddit.com]
+    - channel: hackernews
+      query: "Ask HN web search API for AI agents real-time data"
+      include_domains: [news.ycombinator.com]
+    - channel: devto
+      query: "building AI agent that searches the web scraping blocked tutorial"
+      include_domains: [dev.to, medium.com, hashnode.dev]
+    - channel: github
+      query: "agent web search tool issue blocked captcha rate limit"
+      include_domains: [github.com]
+    - channel: events
+      query: "AI agents builders meetup December 2026 January 2027"
+      include_domains: [luma.com, lu.ma, meetup.com]
+
+# Nimble Extract: how many of the best non-Reddit pages to read in full.
+nimble_extract:
+  max_pages: 8
+  min_score_to_extract: 30
+
+# Nimble Agent: one research run that returns structured upcoming events.
+nimble_agent:
+  enabled: true
+  effort: low
+  prompt: >
+    Find upcoming in-person meetups, hackathons and conferences between {start} and {end}
+    aimed at developers building AI agents (agentic engineering, LLM apps, MCP, RAG,
+    web data for agents). Prefer luma.com, meetup.com, and official event sites. Cover many
+    different cities worldwide, not only San Francisco. Return only events with a confirmed
+    date and city.
+
+github:
+  issue_queries:
+    - '"web search" agent is:issue is:open'
+    - 'scraping blocked agent is:issue is:open'
+    - '"search tool" langchain is:issue is:open'
+    - 'tavily is:issue is:open'
+  repo_queries:
+    - 'topic:ai-agents "web search" stars:>50'
+    - '"mcp server" web search stars:>50'
+    - 'topic:web-scraping llm agent stars:>50'
+  per_query: 10
+  # Population sample for the heat map: owners of recently active ICP repos.
+  # These do not become signals; they only add to per-city counts.
+  heatmap_repo_queries:
+    - 'topic:ai-agents stars:>20'
+    - 'topic:mcp-server stars:>20'
+    - 'topic:llm-agent stars:>20'
+  heatmap_per_query: 100
+  # Public profile "location" field only, aggregated to city for the heat map.
+  max_location_lookups: 400  # unauthenticated GitHub allows 60 calls/hr; set GITHUB_TOKEN for more
+
+hackernews:
+  queries:
+    - "web search api agent"
+    - "scraping blocked llm"
+    - "tavily"
+    - "serpapi"
+    - "agent live web data"
+  per_query: 15
+  min_points: 2
+
+# Rule-based scoring (no LLM needed). Terms are matched case-insensitively.
+scoring:
+  pain_terms:            # developer is hurting on the exact problem we solve
+    blocked: 6
+    captcha: 6
+    "rate limit": 5
+    "rate-limit": 5
+    cloudflare: 4
+    "anti-bot": 5
+    "bot detection": 5
+    scraping: 3
+    scraper: 3
+    "real-time": 3
+    "live web": 5
+    "live data": 4
+    "stale": 3
+    hallucinate: 3
+    hallucination: 3
+    outdated: 3
+    "doesn't work": 2
+    "not working": 2
+    expensive: 2
+    "javascript rendering": 4
+    "headless": 3
+    proxy: 3
+    proxies: 3
+  builder_terms:         # they are actually building agents
+    agent: 3
+    agentic: 3
+    langchain: 4
+    langgraph: 4
+    crewai: 4
+    llamaindex: 4
+    autogen: 4
+    "mcp": 4
+    "tool call": 3
+    "function calling": 3
+    rag: 3
+    "openai agents": 4
+    "claude": 2
+    "vercel ai sdk": 4
+  category_terms:        # they are shopping our category or a competitor
+    "search api": 6
+    "web search": 5
+    serp: 4
+    serpapi: 5
+    tavily: 6
+    exa: 3
+    firecrawl: 5
+    "bright data": 5
+    brightdata: 5
+    scrapingbee: 5
+    apify: 4
+    "extract": 2
+    crawl: 3
+    crawler: 3
+    crawling: 3
+  question_terms: ["?", "how do", "how to", "anyone", "recommend", "best way", "alternative", "help"]
+  weights:
+    pain: 35
+    builder: 25
+    category: 15
+    recency: 15
+    engagement: 10
+  channel_bonus:
+    hackernews: 3
+    reddit: 3
+    github_issue: 5
+    github_repo: -8     # a repo is supply, not demand: rank asks and complaints above it
+    devto: 0
+    event: 0
+
+# Event score (0-100): replaces the keyword score for channel "event".
+# Each part is capped at its weight. Inputs: the Nimble Agent's event fields plus the event
+# page read with Nimble Extract (and one Nimble Search for "<event> speakers agenda" when the
+# page has no agenda or speakers). Pure rules, no LLM, so every point has a readable reason.
+event_scoring:
+  weights:
+    ai_focus: 25          # is it an AI / agents event, and what share of its talks are AI or agent focused
+    industry_fit: 20      # share of speakers/sponsors from industries that run on live web data
+    builder_audience: 20  # hands-on builders and engineers beat executives and sales
+    speaking: 10          # open CFP, call for speakers, or demo slots
+    timing: 15            # upcoming and far enough out to plan travel and a talk
+    keyword: 10           # the post-style pain / builder / category signal, kept small
+  # Terms that make an agenda item AI-focused. "agent" terms count fully, general AI terms count 0.75.
+  ai_terms:
+    agent: [agent, agentic, "multi-agent", mcp, "model context protocol", "tool calling", "tool use",
+            "function calling", "computer use", langchain, langgraph, crewai, autogen, llamaindex, rag,
+            "browser agent", "web agent"]
+    general: [ai, "artificial intelligence", llm, genai, "gen ai", "generative ai", "machine learning", ml,
+              "large language model", gpt, claude, openai, anthropic, gemini, "foundation model",
+              "ai engineering", "ai engineer", inference, embedding, "vector search", "vector database",
+              "prompt", "fine-tuning", "evals"]
+  # Industries that buy live web data. Each matches on industry words and on company names.
+  industries:
+    ecommerce_retail: [e-commerce, ecommerce, retail, retailer, shopify, amazon, walmart, "home depot",
+                       instacart, "l'oreal", "coca-cola", cpg, "pricing intelligence"]
+    # bare "travel" or "hotel" would match venue logistics, so travel matches industry phrases and companies
+    travel: ["travel tech", "travel industry", "online travel", hospitality, airline, expedia, "booking.com",
+             airbnb, tripadvisor, kayak, skyscanner]
+    marketplaces: [marketplace, uber, doordash, etsy, ebay, zillow, "real estate", lyft, deliveroo]
+    fintech_market_data: [fintech, "market data", trading, "hedge fund", bloomberg, stripe, plaid, "capital markets",
+                          banking, "financial data", "alternative data"]
+    adtech: [adtech, "ad tech", advertising, programmatic, "the trade desk", criteo, "martech", seo, "brand monitoring"]
+    ai_data_infra: [databricks, snowflake, mongodb, pinecone, weaviate, qdrant, supabase, "vector database",
+                    "data infrastructure", "data engineering", "data platform", aws, "google cloud", azure, nvidia,
+                    "hugging face", confluent, clickhouse]
+    agent_builders: [langchain, crewai, llamaindex, openai, anthropic, vercel, daytona, composio, e2b, mastra,
+                     cognition, replit, cursor, "ai agent startup", "agent platform", browserbase, modal]
+  builder_terms:          # hands-on audience signals
+    hackathon: 4
+    workshop: 3
+    "hands-on": 3
+    "live demo": 3
+    "build session": 3
+    builder: 2            # plurals match too ("builders")
+    engineer: 2
+    developer: 2
+    "lightning talk": 2
+    "demo": 1
+    "open source": 1
+    meetup: 1
+  executive_terms:        # executive, sales or academic-paper audience signals (subtracted)
+    "for executives": 4
+    cxo: 4
+    "c-suite": 4
+    "c-level": 4
+    executive: 2
+    "decision makers": 3
+    "business leaders": 3
+    "go-to-market": 2
+    gtm: 2
+    sales: 1
+    "proceedings": 3
+    "doctoral": 2
+    "paper submission": 2
+  speaking:
+    open: ["call for speakers", "call for papers", "call for proposals", "cfp", "submit a talk",
+           "submit your talk", "apply to speak", "become a speaker", "speaker application",
+           "demo slot", "submit a demo", "apply to demo", "lightning talk", "open mic"]
+    closed: ["cfp is closed", "cfp closed", "call for papers is closed", "call for speakers is closed",
+             "submissions are closed", "submissions closed", "speaker applications are closed"]
+    demo_format: ["demo night", "demo day", "show and tell", "live demo", "demos"]
+  timing:
+    min_lead_days: 10     # sooner than this is too late to plan a talk or travel
+    ideal_from_days: 21
+    ideal_to_days: 75
+    horizon_days: 150     # beyond this, partial credit
+    no_date_credit: 0.15  # group pages and calendars with no date
+  agenda_prior_weight: 3  # how many agenda items the name-based guess is worth; more real items outweigh it
+  keyword_norm: 40        # pain + builder + category points that count as a full keyword score
+  exclude_url_patterns: ["help.meetup.com", "/hc/en-us/"]   # help pages are not events
+  research:
+    max_calls: 20         # live Nimble calls per run for event research; cached reads are free
+    aggregator_domains: [agentconfs.com]   # thin directory listings: search for the agenda instead
+    search_query: "{name} speakers agenda"
+    search_results: 8
+    max_chars: 12000
+  report_top_n: 8         # how many events to list under "Events to attend"
+
+# Drop low-quality signals before scoring (auto-generated issues, spam, off-language).
+quality:
+  min_ascii_ratio: 0.85        # the talk/demo audience is English-speaking
+  max_per_repo: 1              # one issue per repo, so one noisy repo cannot flood the list
+  issue_requires: [builder, pain_or_category]
+  issue_max_body_chars: 6000   # longer bodies are almost always auto-generated reports
+  issue_topic_in_head: true    # search/scrape topic must appear in the title or first 800 chars
+  all_require_builder: true    # every non-event signal must show they build agents
+# Repos that ARE a scraper/search tool are landscape (learn from them), not demo targets.
+oss_landscape_terms: [scraper, scraping, crawler, crawl4ai, serp, "search engine", alternative, "web search api"]
+
+# Concrete, product-neutral tips used to make reply drafts genuinely useful.
+# Keyed by pain term; the first matching term in the signal wins.
+help_tips:
+  captcha: "check for an official API or feed first; if you must fetch, render JS only on pages that need it and keep request rates human-scale"
+  blocked: "separate discovery (search) from retrieval (fetch) so a block on one page does not stall the agent, and cache every successful fetch"
+  "rate limit": "put a cache and exponential backoff in front of the tool call, and batch queries instead of one call per thought"
+  "anti-bot": "treat fetch failures as a typed tool error the agent can reason about, instead of letting it hallucinate a summary"
+  cloudflare: "treat fetch failures as a typed tool error the agent can reason about, instead of letting it hallucinate a summary"
+  stale: "store a fetched_at timestamp with every result and re-fetch on read when it is older than your freshness window"
+  outdated: "store a fetched_at timestamp with every result and re-fetch on read when it is older than your freshness window"
+  hallucination: "make the agent cite the URL it read for each claim, and drop claims with no source"
+  scraping: "ask the search step for structured fields (title, date, url) instead of raw HTML, so the model never parses markup"
+  "real-time": "store a fetched_at timestamp with every result and re-fetch on read when it is older than your freshness window"
+  default: "keep the search tool's output small and structured (title, url, date, snippet) so the model spends tokens reasoning, not parsing"
+
+guardrails:
+  public_sources_only: true
+  store_personal_contact_info: false   # never emails, phones, or socials
+  outreach_mode: draft_only            # a human approves every word before it is posted
+  exclude_domains: [linkedin.com, facebook.com, instagram.com]
