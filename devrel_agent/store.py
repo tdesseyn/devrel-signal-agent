@@ -73,7 +73,7 @@ class Store:
         if not row or row["t"] is None:
             return None
         import datetime as _dt
-        return _dt.date.fromtimestamp(row["t"])
+        return _dt.datetime.fromtimestamp(row["t"], _dt.timezone.utc).date()
 
     def lifetime_live(self, service):
         row = self.db.execute("SELECT COUNT(*) n FROM api_calls WHERE service=? AND cached=0", (service,)).fetchone()

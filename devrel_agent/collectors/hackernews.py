@@ -15,7 +15,7 @@ def collect(http, cfg, log, today=None):
     hc = cfg["hackernews"]
     today = today or dt.date.today()
     since = int(dt.datetime.combine(today - dt.timedelta(days=cfg["icp"].get("lookback_days", 90)),
-                                    dt.time()).timestamp())
+                                    dt.time(), tzinfo=dt.timezone.utc).timestamp())
     out, seen = [], set()
     for q in hc.get("queries", []):
         for tag in ("story", "comment"):
